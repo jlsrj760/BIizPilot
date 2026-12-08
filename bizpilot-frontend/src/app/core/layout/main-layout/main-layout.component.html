@@ -1,0 +1,14 @@
+<div class="app-shell">
+  @if (isMobileMenuOpen()) {
+    <button class="mobile-backdrop" type="button" aria-label="Close navigation" (click)="closeMobileMenu()"></button>
+  }
+
+  <app-sidebar [open]="isMobileMenuOpen()" (closeMenu)="closeMobileMenu()"></app-sidebar>
+
+  <div class="workspace">
+    <app-header (menuToggle)="toggleMobileMenu()"></app-header>
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

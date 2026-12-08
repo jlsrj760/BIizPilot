@@ -1,0 +1,132 @@
+<section class="module-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">MERIDIAN WORKSPACE</p>
+      <h1>{{ config.title }}</h1>
+      <p class="page-subtitle">{{ config.description }}</p>
+    </div>
+    @if (config.actionMode !== 'none') {
+      <button mat-flat-button class="primary-button" type="button" (click)="runAction()">
+        <app-icon [name]="config.actionMode === 'create' ? 'plus' : config.icon"></app-icon>
+        {{ config.actionLabel }}
+      </button>
+    }
+  </header>
+  @if (feedback()) {
+    <p class="feedback-message" role="status">{{ feedback() }}</p>
+  }
+
+  <section class="metrics-grid" [attr.aria-label]="config.title + ' summary'">
+    @for (metric of config.metrics; track metric.label) {
+      <mat-card class="metric-card">
+        <mat-card-content>
+          <div class="metric-label">{{ metric.label }}</div>
+          <strong>{{ metric.value }}</strong>
+          <p [class]="metric.tone ?? 'positive'">{{ metric.change }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+
+  <mat-card class="records-card">
+    <mat-card-content>
+      <div class="records-heading">
+        <div>
+          <h2>{{ config.title }} list</h2>
+          <p>Review and manage your {{ config.title.toLowerCase() }} records.</p>
+        </div>
+        <label class="search-field">
+          <app-icon name="search"></app-icon>
+          <input type="search" [placeholder]="config.searchPlaceholder" (input)="updateSearch($event)" />
+        </label>
+      </div>
+
+      <div class="filter-row" role="group" [attr.aria-label]="config.title + ' filters'">
+        @for (filter of config.filters; track filter) {
+          <button
+            type="button"
+            class="filter-chip"
+            [class.filter-active]="activeFilter() === filter"
+            [attr.aria-pressed]="activeFilter() === filter"
+            (click)="selectFilter(filter)">
+            {{ filter }}
+          </button>
+        }
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              @for (column of config.columns; track column.key) {
+                <th scope="col">{{ column.label }}</th>
+              }
+              <th scope="col" class="actions-heading">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of visibleRows(); track $index) {
+              <tr>
+                @for (column of config.columns; track column.key) {
+                  <td>
+                    @if (isStatusColumn(column.key)) {
+                      <span class="status-badge" [class]="statusClass(cellValue(row, column.key))">
+                        {{ cellValue(row, column.key) }}
+                      </span>
+                    } @else {
+                      <span [class.primary-cell]="column === config.columns[0]">{{ cellValue(row, column.key) }}</span>
+                    }
+                  </td>
+                }
+                <td class="row-actions"><button type="button" aria-label="More row actions">•••</button></td>
+              </tr>
+            } @empty {
+              <tr>
+                <td class="empty-state" [attr.colspan]="config.columns.length + 1">
+                  <app-icon [name]="config.icon"></app-icon>
+                  <strong>No matching {{ config.title.toLowerCase() }}</strong>
+                  <span>Try changing the search or status filter.</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="table-footer">
+        <span>{{ matchingRows().length }} records</span>
+        <div class="pagination">
+          <span>Page {{ pageIndex() + 1 }} of {{ pageCount() }}</span>
+          <button mat-stroked-button type="button" [disabled]="pageIndex() === 0" (click)="previousPage()">Previous</button>
+          <button mat-stroked-button type="button" [disabled]="pageIndex() >= pageCount() - 1" (click)="nextPage()">Next</button>
+        </div>
+      </footer>
+    </mat-card-content>
+  </mat-card>
+
+  @if (createDialogOpen()) {
+    <div class="dialog-backdrop" (click)="closeCreateDialog()">
+      <section class="create-dialog" role="dialog" aria-modal="true" [attr.aria-label]="config.actionLabel" (click)="$event.stopPropagation()">
+        <header>
+          <div><p class="eyebrow">NEW RECORD</p><h2>{{ config.actionLabel }}</h2></div>
+          <button type="button" class="close-button" aria-label="Close dialog" (click)="closeCreateDialog()">×</button>
+        </header>
+        <form (submit)="createRecord($event)">
+          @for (column of config.columns; track column.key; let first = $first) {
+            <label class="form-field">
+              <span>{{ column.label }}{{ first ? ' *' : '' }}</span>
+              <input
+                [required]="first"
+                [value]="draft()[column.key]"
+                (input)="updateDraft(column.key, $event)" />
+            </label>
+          }
+          <footer>
+            <button mat-button type="button" (click)="closeCreateDialog()">Cancel</button>
+            <button mat-flat-button class="primary-button" type="submit">Save record</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+  }
+</section>

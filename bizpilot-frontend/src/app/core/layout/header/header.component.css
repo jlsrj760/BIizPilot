@@ -1,0 +1,51 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--line);
+}
+
+.search-box {
+  width: min(480px, 44vw);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.search-box app-icon { color: var(--muted); }
+.search-box input { min-width: 0; flex: 1; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
+.search-box input::placeholder { color: #777e88; opacity: 1; }
+.search-box kbd { padding: 3px 7px; border: 1px solid #dfe3e8; border-radius: 4px; color: var(--muted); background: #fff; font-size: 10px; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.notification-button { position: relative; border: 1px solid var(--line); color: var(--text); --mdc-icon-button-icon-color: var(--text); }
+.notification-dot { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border: 2px solid #fff; border-radius: 50%; background: #ef4444; }
+.header-divider { width: 1px; height: 28px; background: var(--line); }
+.header-profile { display: flex; align-items: center; gap: 9px; }
+.header-profile strong, .header-profile small { display: block; }
+.header-profile strong { font-size: 12px; }
+.header-profile small { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--primary); background: #d1e4ff; font-size: 11px; font-weight: 700; }
+.menu-button { display: none; }
+
+@media (max-width: 760px) {
+  .topbar { height: 64px; gap: 12px; padding: 0 16px; }
+  .menu-button { width: 36px; height: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; --mdc-icon-button-icon-color: var(--text); }
+  .menu-button { color: var(--text); }
+  .search-box { width: auto; flex: 1; }
+  .search-box kbd, .header-divider, .header-profile { display: none; }
+}
+
+@media (max-width: 460px) {
+  .search-box input { max-width: 120px; }
+}

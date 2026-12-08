@@ -1,0 +1,27 @@
+<aside class="sidebar" [class.sidebar-open]="open">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div><strong>Meridian</strong><small>Enterprise ERP</small></div>
+  </div>
+
+  <nav class="main-navigation" aria-label="Primary navigation">
+    @for (item of navigation; track item.label) {
+      <a class="nav-item" [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu.emit()">
+        <app-icon [name]="item.icon"></app-icon>
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <a class="nav-item" routerLink="/settings" routerLinkActive="active" (click)="closeMenu.emit()">
+      <app-icon name="settings"></app-icon>
+      <span>Settings</span>
+    </a>
+    <div class="workspace-profile">
+      <div class="avatar">JB</div>
+      <div class="profile-copy"><strong>Jostan Lobo</strong><small>Administrator</small></div>
+      <button mat-icon-button class="icon-button" type="button" aria-label="Open profile menu">•••</button>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,90 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">{{ today | date:'EEEE, d MMMM' | uppercase }}</p>
+    <h1>Executive Dashboard</h1>
+    <p class="page-subtitle">Here is what is happening across your business today.</p>
+  </div>
+  <button mat-flat-button class="primary-button" type="button"><app-icon name="plus"></app-icon> Create new</button>
+</section>
+
+<section class="metrics-grid" aria-label="Business metrics">
+  <mat-card class="metric-card">
+    <mat-card-content>
+      <div class="metric-top"><span>Total revenue</span><span class="metric-icon positive"><app-icon name="trend"></app-icon></span></div>
+      <strong>$284,460</strong><p><b class="positive-text">+12.5%</b> from last month</p>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="metric-card">
+    <mat-card-content>
+      <div class="metric-top"><span>Active orders</span><span class="metric-icon neutral"><app-icon name="orders"></app-icon></span></div>
+      <strong>1,248</strong><p><b class="positive-text">+8.2%</b> from last month</p>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="metric-card">
+    <mat-card-content>
+      <div class="metric-top"><span>Stock value</span><span class="metric-icon neutral"><app-icon name="stock"></app-icon></span></div>
+      <strong>$96,820</strong><p><b class="warning-text">-2.4%</b> from last month</p>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="metric-card">
+    <mat-card-content>
+      <div class="metric-top"><span>Outstanding</span><span class="metric-icon negative"><app-icon name="clock"></app-icon></span></div>
+      <strong>$18,650</strong><p><b class="negative-text">+4.1%</b> due this week</p>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<section class="content-grid">
+  <mat-card class="panel revenue-panel">
+    <mat-card-content>
+      <div class="panel-header">
+        <div><h2>Revenue overview</h2><p>Monthly performance</p></div>
+        <button mat-stroked-button class="filter-button" type="button">Last 6 months <app-icon name="chevron"></app-icon></button>
+      </div>
+      <div class="chart" aria-label="Revenue chart placeholder">
+        <div class="chart-scale"><span>$80k</span><span>$60k</span><span>$40k</span><span>$20k</span><span>$0</span></div>
+        <div class="chart-area">
+          <div class="grid-line line-1"></div><div class="grid-line line-2"></div>
+          <div class="grid-line line-3"></div><div class="grid-line line-4"></div>
+          <svg viewBox="0 0 700 220" role="img" aria-label="Revenue trend">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#396187" stop-opacity=".24" />
+                <stop offset="100%" stop-color="#396187" stop-opacity=".02" />
+              </linearGradient>
+            </defs>
+            <path class="chart-area-fill" d="M0 170 C70 150 85 128 140 138 C205 150 225 96 280 105 C350 118 372 68 420 82 C480 96 510 48 560 62 C620 76 650 32 700 42 L700 220 L0 220 Z" />
+            <path class="chart-line" d="M0 170 C70 150 85 128 140 138 C205 150 225 96 280 105 C350 118 372 68 420 82 C480 96 510 48 560 62 C620 76 650 32 700 42" />
+          </svg>
+          <div class="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="panel alerts-panel">
+    <mat-card-content>
+      <div class="panel-header">
+        <div><h2>Inventory alerts</h2><p>Items requiring attention</p></div>
+        <button mat-button class="text-button" type="button">View all</button>
+      </div>
+      <div class="alert-list">
+        <div class="alert-row">
+          <div class="product-thumb navy-thumb">PR</div>
+          <div><strong>Professional Printer</strong><small>SKU-PR-2048</small></div>
+          <span class="stock-badge critical">3 left</span>
+        </div>
+        <div class="alert-row">
+          <div class="product-thumb blue-thumb">LS</div>
+          <div><strong>Laser Scanner</strong><small>SKU-LS-1092</small></div>
+          <span class="stock-badge warning">8 left</span>
+        </div>
+        <div class="alert-row">
+          <div class="product-thumb gray-thumb">PM</div>
+          <div><strong>Payment Terminal</strong><small>SKU-PM-8821</small></div>
+          <span class="stock-badge warning">12 left</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

@@ -1,0 +1,20 @@
+<header class="topbar">
+  <button mat-icon-button class="menu-button" type="button" aria-label="Toggle navigation" (click)="menuToggle.emit()">
+    <app-icon name="menu"></app-icon>
+  </button>
+  <label class="search-box">
+    <app-icon name="search"></app-icon>
+    <input type="search" placeholder="Search products, orders, invoices..." aria-label="Search" />
+    <kbd>⌘ K</kbd>
+  </label>
+  <div class="header-actions">
+    <button mat-icon-button class="notification-button" type="button" aria-label="Notifications">
+      <app-icon name="notifications"></app-icon><span class="notification-dot"></span>
+    </button>
+    <div class="header-divider"></div>
+    <div class="header-profile">
+      <div class="avatar">JB</div>
+      <div><strong>Jostan Lobo</strong><small>Admin</small></div>
+    </div>
+  </div>
+</header>
